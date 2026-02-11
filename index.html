@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REM - Real Estate Market</title>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --forest-green: #2C5F2D;
+  --sage-green: #4A7C59;
+  --earth-brown: #6B4423;
+  --sand-brown: #8B6F47;
+  --warm-yellow: #D4A373;
+  --gold: #E8C07D;
+  --slate-grey: #4A4A4A;
+  --stone-grey: #757575;
+  --charcoal: #1A1A1A;
+  --off-white: #F5F5F0;
+  --card-bg: #FAFAF7;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Open Sans', sans-serif;
+  background: var(--off-white);
+  color: var(--charcoal);
+  line-height: 1.6;
+}
+
+/* ═══ TOP BAR ═══ */
+.topbar {
+  background: linear-gradient(135deg, var(--earth-brown), var(--sand-brown));
+  color: var(--off-white);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo {
+  font-family: 'Merriweather', serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--gold);
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.tagline {
+  font-size: 0.8rem;
+  color: var(--warm-yellow);
+  letter-spacing: 1px;
+}
+
+.topbar-right {
+  display: flex;
+  gap: 1rem;
+}
+
+.auth-btn {
+  padding: 0.6rem 1.5rem;
+  background: transparent;
+  color: var(--off-white);
+  border: 2px solid var(--gold);
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: all 0.3s;
+  text-decoration: none;
+}
+
+.auth-btn:hover {
+  background: var(--gold);
+  color: var(--earth-brown);
+}
+
+.auth-btn.primary {
+  background: var(--gold);
+  color: var(--earth-brown);
+}
+
+.auth-btn.primary:hover {
+  background: var(--warm-yellow);
+}
+
+/* ═══ LAYOUT ═══ */
+.container {
+  display: flex;
+  min-height: calc(100vh - 72px);
+}
+
+/* ═══ LEFT SIDEBAR ═══ */
+.sidebar {
+  width: 240px;
+  background: linear-gradient(180deg, var(--sage-green), var(--forest-green));
+  color: white;
+  padding: 1.5rem 0;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+}
+
+.sidebar-title {
+  font-family: 'Merriweather', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 0 1.5rem;
+  margin-bottom: 1rem;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.country-item {
+  padding: 0.8rem 1.5rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  border-left: 4px solid transparent;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.country-item:hover {
+  background: rgba(255,255,255,0.1);
+  border-left-color: var(--gold);
+}
+
+.country-item.active {
+  background: rgba(255,255,255,0.15);
+  border-left-color: var(--warm-yellow);
+  font-weight: 600;
+}
+
+.post-property-btn {
+  margin: 1.5rem;
+  padding: 1rem;
+  background: linear-gradient(135deg, var(--warm-yellow), var(--gold));
+  color: var(--earth-brown);
+  text-align: center;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  transition: transform 0.3s;
+}
+
+.post-property-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+}
+
+/* ═══ MAIN FEED ═══ */
+.main-feed {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+.feed-header {
+  font-family: 'Merriweather', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--earth-brown);
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 3px solid var(--sage-green);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.listing-count {
+  font-size: 0.9rem;
+  color: var(--stone-grey);
+  font-weight: 400;
+}
+
+/* ═══ PROPERTY CARD ═══ */
+.property-card {
+  background: var(--card-bg);
+  border: 1px solid #E0E0D8;
+  border-left: 5px solid var(--sage-green);
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.property-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+
+.property-image {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  background: var(--stone-grey);
+}
+
+.property-content {
+  padding: 1.5rem;
+}
+
+.property-price {
+  font-family: 'Merriweather', serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--forest-green);
+  margin-bottom: 0.5rem;
+}
+
+.property-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--earth-brown);
+  margin-bottom: 0.8rem;
+}
+
+.property-location {
+  font-size: 0.9rem;
+  color: var(--slate-grey);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.property-details {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+  color: var(--stone-grey);
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.property-description {
+  font-size: 0.9rem;
+  color: var(--slate-grey);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.property-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  border-top: 1px solid #E0E0D8;
+}
+
+.posted-by {
+  font-size: 0.8rem;
+  color: var(--stone-grey);
+}
+
+.posted-by strong {
+  color: var(--earth-brown);
+}
+
+.contact-btn {
+  padding: 0.7rem 1.5rem;
+  background: var(--sage-green);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: background 0.3s;
+}
+
+.contact-btn:hover {
+  background: var(--forest-green);
+}
+
+/* ═══ FOOTER ═══ */
+footer {
+  background: linear-gradient(135deg, var(--earth-brown), var(--sand-brown));
+  color: var(--off-white);
+  padding: 1.5rem 2rem;
+  text-align: center;
+  font-size: 0.8rem;
+  border-top: 3px solid var(--gold);
+}
+
+footer strong {
+  color: var(--gold);
+}
+
+footer a {
+  color: var(--warm-yellow);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+  
+  .sidebar {
+    width: 100%;
+    padding: 1rem 0;
+  }
+  
+  .country-item {
+    padding: 0.6rem 1rem;
+    font-size: 0.85rem;
+  }
+  
+  .main-feed {
+    padding: 1rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <div>
+      <div class="logo">🏡 REM</div>
+      <div class="tagline">Real Estate Market</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <a href="#" class="auth-btn" onclick="showSignUp()">Sign Up</a>
+    <a href="#" class="auth-btn primary" onclick="showSignIn()">Sign In</a>
+  </div>
+</div>
+
+<!-- MAIN CONTAINER -->
+<div class="container">
+  
+  <!-- LEFT SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-title">🌍 Markets</div>
+    
+    <div class="country-item active" onclick="loadCountry('all', this)">
+      🌐 All Countries
+    </div>
+    <div class="country-item" onclick="loadCountry('philippines', this)">
+      🇵🇭 Philippines
+    </div>
+    <div class="country-item" onclick="loadCountry('india', this)">
+      🇮🇳 India
+    </div>
+    <div class="country-item" onclick="loadCountry('usa', this)">
+      🇺🇸 United States
+    </div>
+    <div class="country-item" onclick="loadCountry('uk', this)">
+      🇬🇧 United Kingdom
+    </div>
+    <div class="country-item" onclick="loadCountry('uae', this)">
+      🇦🇪 UAE
+    </div>
+    <div class="country-item" onclick="loadCountry('australia', this)">
+      🇦🇺 Australia
+    </div>
+    <div class="country-item" onclick="loadCountry('canada', this)">
+      🇨🇦 Canada
+    </div>
+    <div class="country-item" onclick="loadCountry('germany', this)">
+      🇩🇪 Germany
+    </div>
+    <div class="country-item" onclick="loadCountry('spain', this)">
+      🇪🇸 Spain
+    </div>
+    <div class="country-item" onclick="loadCountry('portugal', this)">
+      🇵🇹 Portugal
+    </div>
+    <div class="country-item" onclick="loadCountry('thailand', this)">
+      🇹🇭 Thailand
+    </div>
+    <div class="country-item" onclick="loadCountry('mexico', this)">
+      🇲🇽 Mexico
+    </div>
+    <div class="country-item" onclick="loadCountry('vietnam', this)">
+      🇻🇳 Vietnam
+    </div>
+    <div class="country-item" onclick="loadCountry('malaysia', this)">
+      🇲🇾 Malaysia
+    </div>
+    <div class="country-item" onclick="loadCountry('indonesia', this)">
+      🇮🇩 Indonesia
+    </div>
+    <div class="country-item" onclick="loadCountry('turkey', this)">
+      🇹🇷 Turkey
+    </div>
+    <div class="country-item" onclick="loadCountry('singapore', this)">
+      🇸🇬 Singapore
+    </div>
+    <div class="country-item" onclick="loadCountry('japan', this)">
+      🇯🇵 Japan
+    </div>
+    <div class="country-item" onclick="loadCountry('brazil', this)">
+      🇧🇷 Brazil
+    </div>
+    <div class="country-item" onclick="loadCountry('south-africa', this)">
+      🇿🇦 South Africa
+    </div>
+    
+    <div class="post-property-btn" onclick="createListing()">
+      + POST PROPERTY
+    </div>
+  </div>
+  
+  <!-- MAIN FEED -->
+  <div class="main-feed">
+    <div class="feed-header">
+      <span id="countryTitle">All Properties</span>
+      <span class="listing-count" id="listingCount">248 listings</span>
+    </div>
+    
+    <!-- Property Card 1 -->
+    <div class="property-card">
+      <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800&h=400&fit=crop" alt="Modern house" class="property-image">
+      <div class="property-content">
+        <div class="property-price">₱12,500,000</div>
+        <div class="property-title">Modern 3-Bedroom House with Pool</div>
+        <div class="property-location">📍 Quezon City, Metro Manila, Philippines</div>
+        
+        <div class="property-details">
+          <div class="detail-item">🛏️ 3 Bedrooms</div>
+          <div class="detail-item">🚿 2 Bathrooms</div>
+          <div class="detail-item">📏 180 sqm</div>
+        </div>
+        
+        <div class="property-description">
+          Beautiful modern house in a quiet subdivision. Features include swimming pool, garage for 2 cars, spacious living area, and modern kitchen. Ready for occupancy.
+        </div>
+        
+        <div class="property-footer">
+          <div class="posted-by">
+            Posted by: <strong>Guest</strong> · 2 hours ago
+          </div>
+          <button class="contact-btn" onclick="showContact('0917-123-4567')">
+            📞 Contact Seller
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Property Card 2 -->
+    <div class="property-card">
+      <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&h=400&fit=crop" alt="Condo unit" class="property-image">
+      <div class="property-content">
+        <div class="property-price">₱8,900,000</div>
+        <div class="property-title">2BR Condo Unit - Sea View</div>
+        <div class="property-location">📍 IT Park, Cebu City, Philippines</div>
+        
+        <div class="property-details">
+          <div class="detail-item">🛏️ 2 Bedrooms</div>
+          <div class="detail-item">🚿 2 Bathrooms</div>
+          <div class="detail-item">📏 85 sqm</div>
+        </div>
+        
+        <div class="property-description">
+          Prime location condo with stunning sea view. Walking distance to IT Park, malls, and restaurants. Fully furnished. Move-in ready. Video tour available.
+        </div>
+        
+        <div class="property-footer">
+          <div class="posted-by">
+            Posted by: <strong>JuanRealty</strong> · 5 hours ago
+          </div>
+          <button class="contact-btn" onclick="showContact('juan@realty.ph')">
+            📧 Contact Seller
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Property Card 3 -->
+    <div class="property-card">
+      <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&h=400&fit=crop" alt="House exterior" class="property-image">
+      <div class="property-content">
+        <div class="property-price">$450,000</div>
+        <div class="property-title">Spacious Family Home with Garden</div>
+        <div class="property-location">📍 Austin, Texas, United States</div>
+        
+        <div class="property-details">
+          <div class="detail-item">🛏️ 4 Bedrooms</div>
+          <div class="detail-item">🚿 3 Bathrooms</div>
+          <div class="detail-item">📏 220 sqm</div>
+        </div>
+        
+        <div class="property-description">
+          Charming single-family home in growing Austin suburb. Large backyard, modern appliances, excellent school district. Perfect for families. Virtual tour link available.
+        </div>
+        
+        <div class="property-footer">
+          <div class="posted-by">
+            Posted by: <strong>Guest</strong> · 1 day ago
+          </div>
+          <button class="contact-btn" onclick="showContact('seller@email.com')">
+            📧 Contact Seller
+          </button>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+  
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p style="margin:0 0 0.5rem 0;"><strong>Ren Rivera</strong> · 📱 <a href="tel:+639649927262">+63 964 992 7262</a> · 🌐 <a href="https://www.patreon.com/c/Myredgarnet" target="_blank">Support on Patreon</a></p>
+  <p style="margin:0;font-size:0.75rem;">© 2026 REM - Real Estate Market · Global Property Marketplace · Anonymous Posting Allowed</p>
+</footer>
+
+<script>
+const countryNames = {
+  'all': 'All Properties',
+  'philippines': 'Philippines Properties',
+  'india': 'India Properties',
+  'usa': 'United States Properties',
+  'uk': 'United Kingdom Properties',
+  'uae': 'UAE Properties',
+  'australia': 'Australia Properties',
+  'canada': 'Canada Properties',
+  'germany': 'Germany Properties',
+  'spain': 'Spain Properties',
+  'portugal': 'Portugal Properties',
+  'thailand': 'Thailand Properties',
+  'mexico': 'Mexico Properties',
+  'vietnam': 'Vietnam Properties',
+  'malaysia': 'Malaysia Properties',
+  'indonesia': 'Indonesia Properties',
+  'turkey': 'Turkey Properties',
+  'singapore': 'Singapore Properties',
+  'japan': 'Japan Properties',
+  'brazil': 'Brazil Properties',
+  'south-africa': 'South Africa Properties'
+};
+
+function loadCountry(country, element) {
+  // Update active menu item
+  document.querySelectorAll('.country-item').forEach(item => {
+    item.classList.remove('active');
+  });
+  element.classList.add('active');
+  
+  // Update feed header
+  document.getElementById('countryTitle').textContent = countryNames[country];
+  
+  // TODO: Filter listings by country
+  console.log('Loading properties for:', country);
+}
+
+function createListing() {
+  alert('POST PROPERTY FORM\n\nGuests can post without signing up!\n\nRequired fields:\n• Price\n• Title\n• Location (Country, City)\n• Property Type (House/Condo/Lot)\n• Bedrooms/Bathrooms\n• Size (sqm)\n• Description\n• Photos/Videos/Links\n• Contact (Email or Phone)');
+  
+  // TODO: Show post creation modal
+}
+
+function showContact(contact) {
+  alert(`Contact Seller:\n\n${contact}\n\nNote: If signed in, you can message sellers directly through the platform.`);
+}
+
+function showSignUp() {
+  alert('SIGN UP BENEFITS:\n\n✓ Verified badge\n✓ Message sellers directly\n✓ Save favorite properties\n✓ Manage your listings\n✓ Get price alerts');
+}
+
+function showSignIn() {
+  alert('SIGN IN\n\nEmail/Mobile and password required.\n\nNo account? Browse and post as Guest!');
+}
+</script>
+
+</body>
+</html>
